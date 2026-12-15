@@ -1,6 +1,26 @@
-@Onboarding.Api_HostAddress = http://localhost:5189
+@Onboarding.Api_HostAddress = http://localhost:8080
+
+### Create a development token
+# @name devToken
+POST {{Onboarding.Api_HostAddress}}/dev/token
+Content-Type: application/json
+
+###
+
+@accessToken = {{devToken.response.body.$.accessToken}}
+
+### Create an investor (requires a bearer token)
+POST {{Onboarding.Api_HostAddress}}/investors
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "nome": "Ana",
+  "documento": "123",
+  "email": "ana@exemplo.com"
+}
+
+###
 
 GET {{Onboarding.Api_HostAddress}}/weatherforecast/
 Accept: application/json
-
-###

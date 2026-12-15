@@ -3,7 +3,11 @@ services:
     build: ./src/Onboarding.Api
     ports: ["8080:8080"]
     environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
       ConnectionStrings__Default: "Server=sqlserver,1433;Database=Onboarding;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True"
+      Jwt__Issuer: ${JWT_ISSUER:?Set JWT_ISSUER in .env}
+      Jwt__Audience: ${JWT_AUDIENCE:?Set JWT_AUDIENCE in .env}
+      Jwt__Key: ${JWT_KEY:?Set JWT_KEY in .env}
     depends_on:
       sqlserver:
         condition: service_healthy
